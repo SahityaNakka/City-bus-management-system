@@ -1,0 +1,75 @@
+export const ROLES = {
+  ADMIN: "admin",
+  TRANSPORT_MANAGER: "transport_manager",
+  DISPATCHER: "dispatcher",
+  DRIVER: "driver",
+  BOOKING_CLERK: "booking_clerk",
+  PASSENGER: "passenger",
+  AUDITOR: "auditor",
+};
+
+export const ROLE_NAV_ACCESS = {
+  dashboard: [
+    ROLES.ADMIN,
+    ROLES.TRANSPORT_MANAGER,
+    ROLES.DISPATCHER,
+    ROLES.DRIVER,
+    ROLES.BOOKING_CLERK,
+    ROLES.PASSENGER,
+    ROLES.AUDITOR,
+  ],
+  searchTrips: [
+    ROLES.ADMIN,
+    ROLES.BOOKING_CLERK,
+    ROLES.PASSENGER,
+  ],
+  bookings: [
+    ROLES.ADMIN,
+    ROLES.TRANSPORT_MANAGER,
+    ROLES.BOOKING_CLERK,
+    ROLES.PASSENGER,
+  ],
+  trips: [
+    ROLES.ADMIN,
+    ROLES.TRANSPORT_MANAGER,
+    ROLES.DISPATCHER,
+    ROLES.DRIVER,
+    ROLES.AUDITOR,
+  ],
+  schedules: [ROLES.ADMIN, ROLES.TRANSPORT_MANAGER, ROLES.DISPATCHER, ROLES.AUDITOR],
+  routes: [
+    ROLES.ADMIN,
+    ROLES.TRANSPORT_MANAGER,
+    ROLES.DISPATCHER,
+    ROLES.DRIVER,
+    ROLES.BOOKING_CLERK,
+    ROLES.AUDITOR,
+  ],
+  stops: [ROLES.ADMIN, ROLES.TRANSPORT_MANAGER, ROLES.DISPATCHER, ROLES.AUDITOR],
+  buses: [ROLES.ADMIN, ROLES.TRANSPORT_MANAGER, ROLES.DISPATCHER, ROLES.AUDITOR],
+  drivers: [ROLES.ADMIN, ROLES.TRANSPORT_MANAGER, ROLES.DISPATCHER, ROLES.AUDITOR],
+  fleetOps: [ROLES.ADMIN, ROLES.TRANSPORT_MANAGER, ROLES.DISPATCHER, ROLES.AUDITOR],
+  alertsFeedback: [
+    ROLES.ADMIN,
+    ROLES.TRANSPORT_MANAGER,
+    ROLES.DISPATCHER,
+    ROLES.DRIVER,
+    ROLES.BOOKING_CLERK,
+    ROLES.PASSENGER,
+    ROLES.AUDITOR,
+  ],
+  reports: [
+    ROLES.ADMIN,
+    ROLES.TRANSPORT_MANAGER,
+    ROLES.DISPATCHER,
+    ROLES.BOOKING_CLERK,
+    ROLES.AUDITOR,
+  ],
+  users: [ROLES.ADMIN],
+  auditLogs: [ROLES.ADMIN, ROLES.AUDITOR],
+};
+
+export function hasRole(user, allowedRoles) {
+  if (!user || !allowedRoles || allowedRoles.length === 0) return true;
+  return allowedRoles.includes(user.role);
+}
